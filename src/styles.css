@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans Arabic', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+  background: #ffffff;
+}
+
+html {
+  min-width: 320px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: #ffffff;
+}
+
+html.dark {
+  color-scheme: dark;
+  background: #071c30;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: #082d4c;
+}
+
+html.dark body {
+  background: #071c30;
+  color: #f1f5f9;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: inherit;
+}
+
+html[dir='rtl'] body {
+  font-family: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+}
+
+::selection {
+  background: #fed7aa;
+  color: #082d4c;
+}
+
+.container-wide {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.container-wide > * { min-width: 0; }
+
+main, header, footer, section, article, nav, #root {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.brand-orange { color: #e87500; }
+.brand-navy { color: #082d4c; }
+.bg-brand-orange { background-color: #e87500; }
+.bg-brand-navy { background-color: #082d4c; }
+.text-brand-orange { color: #e87500; }
+.text-brand-navy { color: #082d4c; }
+
+.section-kicker {
+  color: #e87500;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.community-card {
+  min-width: 0;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.community-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(8,45,76,.14);
+  border-color: rgba(232,117,0,.5);
+}
+
+img, video, svg {
+  max-width: 100%;
+}
+
+html[dir='rtl'] .section-kicker { letter-spacing: 0; }
+
+@media (max-width: 640px) {
+  .container-wide {
+    width: calc(100% - 28px);
+    margin-inline: auto;
+  }
+
+  .community-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
